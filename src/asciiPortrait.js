@@ -192,10 +192,12 @@ export function asciiPortrait({ src = `${import.meta.env.BASE_URL}profile.png`, 
       ctx.textBaseline = 'middle'
       ctx.fillStyle = this.color
 
-      pointer.x += (pointer.tx - pointer.x) * 0.15
-      pointer.y += (pointer.ty - pointer.y) * 0.15
-      const radius = size * 0.2
-      const push = size / 100
+      // Cursor response: the pointer is followed closely, the push is strong but local, and
+      // characters spring straight back with heavy damping so the hole is crisp, not floaty.
+      pointer.x += (pointer.tx - pointer.x) * 0.45
+      pointer.y += (pointer.ty - pointer.y) * 0.45
+      const radius = size * 0.13
+      const push = size / 60
       let busy = pointer.active || t < 3
 
       for (const p of this.particles) {
@@ -219,18 +221,20 @@ export function asciiPortrait({ src = `${import.meta.env.BASE_URL}profile.png`, 
 
         const ox = p.tx - p.x
         const oy = p.ty - p.y
-        const k = 0.01 + easeOutCubic(Math.min(local / 2.5, 1)) * 0.08
+        // The opening fly-in keeps its soft, drifting settle; after that it's a stiff spring.
+        const intro = local < 3
+        const k = intro ? 0.01 + easeOutCubic(Math.min(local / 2.5, 1)) * 0.08 : 0.2
         p.vx += ox * k
         p.vy += oy * k
 
-        if (lively) {
+        if (intro) {
           p.vx += Math.sin(t * 0.5 + p.ty * 0.1) * 0.15
           p.vy += Math.cos(t * 0.5 + p.tx * 0.1) * 0.15
           p.vx *= 0.92
           p.vy *= 0.92
         } else {
-          p.vx *= 0.85
-          p.vy *= 0.85
+          p.vx *= 0.68
+          p.vy *= 0.68
         }
 
         p.x += p.vx
