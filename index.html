@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Will [Surname]</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body class="min-h-screen bg-bg font-sans text-body antialiased">
+    <main class="mx-auto max-w-xl px-6 py-24" x-data="{ count: 0 }">
+      <h1 class="text-4xl font-bold tracking-tight text-heading">Setup check</h1>
+      <p class="mt-4">If this text is light green on a dark background, Tailwind is working.</p>
+      <button
+        type="button"
+        class="mt-8 rounded-full bg-accent/10 px-5 py-3 font-medium text-accent hover:bg-accent/20"
+        @click="count++"
+      >
+        Alpine clicks: <span x-text="count"></span>
+      </button>
+    </main>
+  </body>
+</html>

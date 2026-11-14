@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Forest + Amber */
+  --color-bg: #0b1612;
+  --color-surface: #16261f;
+  --color-heading: #e3efe8;
+  --color-body: #9db3a7;
+  --color-muted: #7f998c;
+  --color-line: #3f5a4d;
+  --color-accent: #fbbf24;
+}
