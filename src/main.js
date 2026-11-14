@@ -1,5 +1,8 @@
 import './style.css'
 import Alpine from 'alpinejs'
+import { asciiPortrait } from './asciiPortrait.js'
+
+Alpine.data('asciiPortrait', asciiPortrait)
 
 // Highlights the sidebar nav item for the section currently in view.
 Alpine.data('scrollSpy', () => ({
