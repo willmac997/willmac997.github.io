@@ -79,7 +79,8 @@ function sample(img, size, font) {
   })
 }
 
-export function asciiPortrait({ src = `${import.meta.env.BASE_URL}profile.png` } = {}) {
+// font: glyph size in CSS px. Smaller packs in more characters, so more detail.
+export function asciiPortrait({ src = `${import.meta.env.BASE_URL}profile.png`, font = 3 } = {}) {
   return {
     img: null,
     loaded: false,
@@ -151,7 +152,7 @@ export function asciiPortrait({ src = `${import.meta.env.BASE_URL}profile.png` }
       canvas.width = canvas.height = size * dpr
       this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       this.size = size
-      this.font = Math.min(7, Math.max(4, size / 40))
+      this.font = font
 
       const still = reduceMotion.matches
       this.particles = sample(this.img, size, this.font).map((p) => ({
