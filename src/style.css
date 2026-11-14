@@ -12,3 +12,28 @@
   --color-line: #3f5a4d;
   --color-accent: #fbbf24;
 }
+
+@layer components {
+  /* Section label. Below lg it sticks to the top of the screen with a blurred backdrop;
+     on lg the sidebar nav takes over, so it's visually hidden but kept for screen readers. */
+  .section-head {
+    @apply sticky top-0 z-20 -mx-6 mb-2 bg-bg/80 px-6 py-5 text-xs font-bold tracking-widest text-heading uppercase backdrop-blur sm:-mx-12 sm:px-12 lg:sr-only;
+  }
+
+  .card {
+    @apply rounded-md p-6 transition-colors duration-150 hover:bg-surface/60;
+  }
+
+  .chip {
+    @apply rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent;
+  }
+
+  .project-thumb {
+    @apply flex h-[72px] shrink-0 grow-0 basis-[120px] items-center justify-center rounded border-2 border-heading/12 bg-surface text-[11px] text-muted;
+  }
+}
+
+/* Hide Alpine-controlled elements until Alpine has initialised */
+[x-cloak] {
+  display: none !important;
+}
