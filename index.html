@@ -174,7 +174,34 @@
               </div>
             </li>
           </ol>
-          <a href="#" class="mt-4 ml-6 self-start font-semibold text-heading hover:text-accent">View Full Résumé →</a>
+
+          <!-- Earlier, non-software roles. Collapsed on screen; always expanded in print. -->
+          <div x-data="{ open: false }" class="disclosure">
+            <h3>
+              <button type="button" class="disclosure-toggle" :aria-expanded="open" aria-controls="earlier-experience" @click="open = !open">
+                Earlier experience
+                <svg class="disclosure-chevron" :class="open && 'rotate-180'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+            </h3>
+            <div id="earlier-experience" class="disclosure-panel" :class="open && 'is-open'" x-effect="$el.inert = !open">
+              <div class="disclosure-body">
+                <ol class="flex flex-col gap-4 pt-4">
+                  <li class="flex flex-wrap gap-x-8 gap-y-1">
+                    <p class="mt-0.5 shrink-0 grow-0 basis-[120px] text-xs font-semibold tracking-[0.05em] text-muted uppercase">2015 — 2018</p>
+                    <div class="min-w-0 grow basis-[320px]">
+                      <h4 class="text-sm leading-snug font-medium text-heading">Sales & Service Assistant · Farmers</h4>
+                      <p class="mt-1 text-sm">[One line on what you did & the transferable skill it shows.]</p>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <!-- resume.pdf lives in public/: save the print view as PDF and drop it there. -->
+          <a href="resume.pdf" target="_blank" rel="noopener" class="resume-link mt-4 ml-6 self-start font-semibold text-heading hover:text-accent">View Full Résumé ↗</a>
         </section>
 
         <!-- Projects -->
@@ -220,7 +247,36 @@
               </div>
             </li>
           </ul>
-          <a href="#" class="mt-4 ml-6 self-start font-semibold text-heading hover:text-accent">View Full Project Archive →</a>
+
+          <!-- Smaller / older projects. Collapsed on screen; always expanded in print. -->
+          <div x-data="{ open: false }" class="disclosure">
+            <h3>
+              <button type="button" class="disclosure-toggle" :aria-expanded="open" aria-controls="more-projects" @click="open = !open">
+                More projects
+                <svg class="disclosure-chevron" :class="open && 'rotate-180'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+            </h3>
+            <div id="more-projects" class="disclosure-panel" :class="open && 'is-open'" x-effect="$el.inert = !open">
+              <div class="disclosure-body">
+                <ul class="flex flex-col gap-4 pt-4">
+                  <li>
+                    <h4 class="text-sm leading-snug font-medium"><a href="#" class="text-heading hover:text-accent">[Project name] ↗</a></h4>
+                    <p class="mt-1 text-sm">[One line on what it is & your part in it.]</p>
+                  </li>
+                  <li>
+                    <h4 class="text-sm leading-snug font-medium"><a href="#" class="text-heading hover:text-accent">[Project name] ↗</a></h4>
+                    <p class="mt-1 text-sm">[One line on what it is & your part in it.]</p>
+                  </li>
+                  <li>
+                    <h4 class="text-sm leading-snug font-medium"><a href="#" class="text-heading hover:text-accent">[Project name] ↗</a></h4>
+                    <p class="mt-1 text-sm">[One line on what it is & your part in it.]</p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </section>
 
         <footer class="mt-auto max-w-[440px] px-6 text-sm leading-snug text-muted">

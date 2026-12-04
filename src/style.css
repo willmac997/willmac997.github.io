@@ -31,6 +31,33 @@
   .project-thumb {
     @apply flex h-[72px] shrink-0 grow-0 basis-[120px] items-center justify-center rounded border-2 border-heading/12 bg-surface text-[11px] text-muted;
   }
+
+  /* Collapsible group ("Earlier experience", "More projects"). The panel animates its
+     grid row between 0fr and 1fr, which slides to the content's natural height. */
+  .disclosure {
+    @apply mt-2 px-6;
+  }
+
+  .disclosure-toggle {
+    @apply flex items-center gap-2 text-xs font-semibold tracking-[0.05em] text-muted uppercase hover:text-heading;
+  }
+
+  .disclosure-chevron {
+    @apply size-4 transition-transform duration-200 motion-reduce:transition-none;
+  }
+
+  .disclosure-panel {
+    @apply grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-200 motion-reduce:transition-none;
+  }
+
+  .disclosure-panel.is-open {
+    @apply grid-rows-[1fr] opacity-100;
+  }
+
+  /* Child of the grid row: clips while the row is shorter than its content */
+  .disclosure-body {
+    @apply min-h-0 overflow-hidden;
+  }
 }
 
 /* Print: light, high-contrast palette on a single column. Theme colours are CSS variables,
@@ -93,6 +120,30 @@
 
   section > a {
     margin-left: 0;
+  }
+
+  /* The PDF is the résumé, so it shouldn't link to itself */
+  .resume-link {
+    display: none !important;
+  }
+
+  /* Collapsible groups: always expanded, toggle reads as a plain label */
+  .disclosure {
+    padding: 0;
+  }
+
+  .disclosure-panel {
+    grid-template-rows: 1fr !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  .disclosure-chevron {
+    display: none;
+  }
+
+  .disclosure-body li {
+    break-inside: avoid;
   }
 
   .chip {
