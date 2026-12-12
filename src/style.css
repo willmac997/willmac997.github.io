@@ -21,7 +21,7 @@
   }
 
   .card {
-    @apply rounded-md p-6 transition-colors duration-150 hover:bg-surface/60;
+    @apply rounded-md py-6 transition-colors duration-150 lg:px-6 lg:hover:bg-surface/60;
   }
 
   .chip {
@@ -35,7 +35,7 @@
   /* Collapsible group ("Earlier experience", "More projects"). The panel animates its
      grid row between 0fr and 1fr, which slides to the content's natural height. */
   .disclosure {
-    @apply mt-2 px-6;
+    @apply mt-2 lg:px-6;
   }
 
   .disclosure-toggle {
