@@ -21,11 +21,35 @@
   }
 
   .card {
-    @apply rounded-md py-6 transition-colors duration-150 lg:px-6 lg:hover:bg-surface/60;
+    @apply relative rounded-md py-6 transition-colors duration-150 lg:px-6 lg:hover:bg-surface/60;
+  }
+
+  /* Card title link. Its ::before stretches over the whole card so the entire block is
+     clickable; hovering the card (or focusing the link) turns the title amber and nudges
+     the arrow up and to the right. Usage:
+       <a href="…" class="card-link">Title <span class="whitespace-nowrap">word<svg class="card-arrow">…</svg></span></a> */
+  .card-link {
+    @apply font-medium text-heading transition-colors duration-150 focus-visible:outline-none;
+    @apply before:absolute before:inset-0 before:z-10 before:rounded-md;
+    @apply focus-visible:before:outline-2 focus-visible:before:outline-offset-2 focus-visible:before:outline-accent;
+  }
+
+  .card-arrow {
+    @apply ml-1 inline-block size-4 translate-y-px transition-transform duration-150 motion-reduce:transition-none;
+  }
+
+  .card:hover .card-link,
+  .card-link:focus-visible {
+    @apply text-accent;
+  }
+
+  .card:hover .card-arrow,
+  .card-link:focus-visible .card-arrow {
+    @apply translate-x-1 -translate-y-0.5;
   }
 
   .chip {
-    @apply rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent;
+    @apply cursor-default rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent;
   }
 
   .project-thumb {
@@ -39,7 +63,7 @@
   }
 
   .disclosure-toggle {
-    @apply flex items-center gap-2 text-xs font-semibold tracking-[0.05em] text-muted uppercase hover:text-heading;
+    @apply flex cursor-pointer items-center gap-2 text-xs font-semibold tracking-[0.05em] text-muted uppercase hover:text-heading;
   }
 
   .disclosure-chevron {
