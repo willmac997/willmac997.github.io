@@ -60,6 +60,15 @@
     @apply flex h-[72px] shrink-0 grow-0 basis-[120px] items-center justify-center rounded border-2 border-heading/12 bg-surface text-[11px] text-muted;
   }
 
+  /* Screenshot inside a project thumbnail: fills the frame, cropped from the top. */
+  .project-thumb img {
+    @apply size-full rounded-[2px] object-cover object-top;
+  }
+
+  .project-thumb:has(img) {
+    @apply overflow-hidden;
+  }
+
   /* Collapsible group ("Earlier experience", "More projects"). The panel animates its
      grid row between 0fr and 1fr, which slides to the content's natural height. */
   .disclosure {
@@ -101,35 +110,117 @@
     --color-accent: #1f5c45;
   }
 
+  /* One A4 page. Tailwind sizes are in rem, so shrinking the root font scales every
+     utility (text and spacing) together; the rules below then tighten specific gaps. */
   @page {
-    margin: 15mm;
+    size: A4;
+    margin: 14mm 16mm;
+  }
+
+  html {
+    font-size: 14px;
   }
 
   body {
-    font-size: 11pt;
+    line-height: 1.45;
   }
 
-  /* Screen-only chrome */
+  /* Screen-only chrome. Projects are left off the printed résumé to keep it to one page. */
   canvas,
   nav,
   footer,
+  #projects,
   a[href="#content"] {
     display: none !important;
   }
 
+  /* Two columns, like the desktop layout, on one shared grid so the rows line up:
+       row 1: name & title  | About (spans rows 1–2)
+       row 2: contact       |
+       row 3: skills/values | Experience
+     header & main become display: contents so their children sit on the grid directly.
+     Row 2 is 1fr so any extra height from a long About lands there, under the contact
+     details, keeping Key Skills level with Experience. */
   body > div {
-    gap: 2rem;
+    display: grid;
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    gap: 2rem 3rem;
+    min-height: 0;
     padding: 0;
   }
 
-  header {
-    padding-top: 0;
-    gap: 1.5rem;
+  header,
+  main {
+    display: contents;
   }
 
-  main {
-    gap: 2rem;
-    padding-bottom: 0;
+  header > div:first-child { grid-area: 1 / 1; }
+  header > ul { grid-area: 2 / 1; align-self: start; }
+  .print-extras { grid-area: 3 / 1; }
+  #about { grid-area: 1 / 2 / 3 / 3; }
+  #experience { grid-area: 3 / 2; }
+
+  .print-extras {
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  header h1 {
+    font-size: 2.25rem;
+  }
+
+  /* Contact details: let the long LinkedIn URL wrap inside the narrow column */
+  header ul a,
+  header ul p {
+    align-items: flex-start;
+  }
+
+  header ul span {
+    font-size: 0.8rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  header ul svg {
+    flex-shrink: 0;
+  }
+
+  /* Print-only "Key Skills" & "Core Values" lists under the contact details */
+  .values-list {
+    margin-top: 0.4rem;
+    padding-left: 1.1rem;
+    list-style: disc;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .values-list li::marker {
+    color: var(--color-muted);
+  }
+
+  header h2:not(.section-head) {
+    margin-top: 0.25rem;
+    font-size: 1.25rem;
+  }
+
+  header p {
+    max-width: none;
+    margin-top: 0.25rem;
+  }
+
+  /* Link arrows mean nothing on paper */
+  .card-arrow {
+    display: none;
+  }
+
+  header ul svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  main > section {
+    gap: 0.4rem;
   }
 
   .section-head {
@@ -141,9 +232,36 @@
     border-bottom: 1px solid var(--color-line);
   }
 
+  main > section > ol,
+  main > section > ul {
+    gap: 0;
+  }
+
   .card {
-    padding: 0.75rem 0;
+    padding: 0.55rem 0;
+    column-gap: 1.25rem;
     break-inside: avoid;
+  }
+
+  /* The right column is narrow, so dates sit on their own line above each role
+     (experience cards and earlier experience) rather than in a side column */
+  .card > p:first-child,
+  #earlier-experience li > p:first-child {
+    flex-basis: 100%;
+    margin-top: 0;
+  }
+
+  .card,
+  #earlier-experience li {
+    row-gap: 0;
+  }
+
+  .card h3 + p {
+    margin-top: 0.15rem;
+  }
+
+  .card p + p {
+    margin-top: 0.25rem;
   }
 
   section > a {
@@ -157,7 +275,17 @@
 
   /* Collapsible groups: always expanded, toggle reads as a plain label */
   .disclosure {
+    margin-top: 0.25rem;
     padding: 0;
+  }
+
+  .disclosure-body > ol,
+  .disclosure-body > ul {
+    padding-top: 0.4rem;
+  }
+
+  .disclosure-body li p {
+    margin-top: 0;
   }
 
   .disclosure-panel {
@@ -174,10 +302,22 @@
     break-inside: avoid;
   }
 
+  /* Tech chips read as an inline "PHP · MySQL · …" list */
+  .card ul[aria-label] {
+    margin-top: 0.2rem;
+    gap: 0;
+  }
+
   .chip {
+    padding: 0;
+    border-radius: 0;
     background: none;
-    border: 1px solid var(--color-line);
-    color: var(--color-body);
+    color: var(--color-muted);
+  }
+
+  .chip:not(:last-child)::after {
+    content: "·";
+    padding: 0 0.4rem;
   }
 
   .project-thumb {
